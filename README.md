@@ -2,7 +2,9 @@
 
 This repository also publishes the reusable React package
 `@miadi/ava8-score-editor` for embedding the ABC editor and score preview in
-Ava8-compatible applications.
+Ava8-compatible applications. It's just React + abcjs under the hood, so it
+also works standalone, outside of Ava8, in any React (18+) app, Vite,
+Next.js, or otherwise.
 
 ```tsx
 import { ScoreEditor } from "@miadi/ava8-score-editor";
@@ -11,7 +13,24 @@ import "@miadi/ava8-score-editor/styles.css";
 <ScoreEditor syncUrl onChange={(abc) => console.log(abc)} />;
 ```
 
+### Props
+
+| Prop                | Type                                  | Default   | Description                                                             |
+| ------------------- | ------------------------------------- | --------- | ------------------------------------------------------------------------ |
+| `value`              | `string`                              | —         | Controlled document; external changes (e.g. loading a saved tune) sync into the editor. |
+| `initialValue`        | `string`                              | —         | Uncontrolled seed document (ignored if `value` is set).                  |
+| `onChange`            | `(value: string) => void`             | —         | Fires on every edit.                                                      |
+| `syncUrl`             | `boolean`                             | `false`   | Mirrors the document into the `?s=` URL query param (base64).             |
+| `theme`               | `"light" \| "dark"`                   | `"light"` | Built-in stylesheet variant; no consumer CSS overrides required for dark UIs. |
+| `showAudioControls`   | `boolean`                              | `false`   | Renders abcjs's transport widget (play/pause/tempo/cursor) under the score. |
+| `onRenderError`       | `(message: string) => void`           | —         | Called instead of throwing when the current ABC notation fails to render. |
+| `renderOptions`       | `Partial<abcjs.AbcVisualParams>`      | —         | Extra options merged into every `abcjs.renderAbc()` call (e.g. `scale`).  |
+
+Peer dependencies are only `react`/`react-dom` (>=18); CodeMirror is bundled
+internally so consumers never need to install or version-match it themselves.
+
 ![Screenshot](docs/Screenshot.webp)
+
 
 **Score In URL** lets you write your sheet music in [ABC Notation](https://abcnotation.com/), and share it through a URL, where all content of the score is encoded (base64) as a query parameter. It's heavily inspired by the great project: [Hashify](https://hashify.me/), which does a similar thing with Markdown documents.
 

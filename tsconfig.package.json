@@ -7,5 +7,5 @@
     "rootDir": "src",
     "noEmit": false
   },
-  "include": ["src/index.ts", "src/score-editor.tsx", "src/vite-env.d.ts"]
+  "include": ["src/index.ts", "src/score-editor.tsx", "src/audio-cursor.ts", "src/vite-env.d.ts"]
 }

@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
         formats: ["es"],
       },
       rollupOptions: {
-        external: ["react", "react-dom", /^@codemirror\//, "codemirror", "abcjs"],
+        external: ["react", "react-dom", "react/jsx-runtime", "abcjs"],
       },
     },
   };

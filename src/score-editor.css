@@ -11,14 +11,77 @@
   border: 1px solid currentColor;
 }
 
+.ava8-score-editor__preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.5rem;
+}
+
 .ava8-score-editor__score {
   min-width: 0;
   overflow: auto;
   padding: 1rem;
+  flex: 1;
+}
+
+.ava8-score-editor__audio {
+  flex: none;
 }
 
 @media (max-width: 768px) {
   .ava8-score-editor {
     grid-template-columns: 1fr;
   }
+}
+
+/* Dark theme: opt in with <ScoreEditor theme="dark" />. Re-skins the
+   CodeMirror pane and the abcjs SVG output; no consumer-side CSS needed. */
+.ava8-score-editor[data-ava8-theme="dark"] .ava8-score-editor__input {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .ava8-score-editor__score {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-editor {
+  background-color: transparent;
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-gutters {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-activeLine,
+.ava8-score-editor[data-ava8-theme="dark"] .cm-activeLineGutter {
+  background-color: rgba(99, 102, 241, 0.12);
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-content {
+  caret-color: #818cf8;
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-cursor,
+.ava8-score-editor[data-ava8-theme="dark"] .cm-dropCursor {
+  border-left-color: #818cf8;
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .cm-selectionBackground,
+.ava8-score-editor[data-ava8-theme="dark"] .cm-editor ::selection {
+  background-color: rgba(99, 102, 241, 0.32) !important;
+}
+
+/* abcjs renders black SVG glyphs by default — invert them for the dark score pane. */
+.ava8-score-editor[data-ava8-theme="dark"] .ava8-score-editor__score svg {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ava8-score-editor[data-ava8-theme="dark"] .ava8-score-editor__score path,
+.ava8-score-editor[data-ava8-theme="dark"] .ava8-score-editor__score text {
+  fill: rgba(255, 255, 255, 0.88);
 }
