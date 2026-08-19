@@ -1,30 +1,31 @@
 {
   "name": "@miadi/ava8-score-editor",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --mode library && tsc -p tsconfig.package.json",
+    "build": "tsup",
     "build:app": "vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.31.0",
-    "@typescript-eslint/parser": "^5.31.0",
-    "autoprefixer": "^10.4.7",
-    "eslint": "^8.20.0",
-    "postcss": "^8.4.14",
-    "prettier": "^2.7.1",
     "@codemirror/language": "^6.2.1",
     "@codemirror/lint": "^6.0.0",
     "@codemirror/state": "6.1.0",
-    "codemirror": "^6.0.1",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "@typescript-eslint/eslint-plugin": "^5.31.0",
+    "@typescript-eslint/parser": "^5.31.0",
     "@vitejs/plugin-react": "^2.2.0",
+    "autoprefixer": "^10.4.7",
+    "codemirror": "^6.0.1",
+    "eslint": "^8.20.0",
+    "postcss": "^8.4.14",
+    "prettier": "^2.7.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "tailwindcss": "^3.1.6",
+    "tsup": "^8.5.1",
     "typescript": "^4.7.4",
     "vite": "^3.0.0"
   },
@@ -37,18 +38,20 @@
   },
   "main": "./dist/ava8-score-editor.js",
   "module": "./dist/ava8-score-editor.js",
-  "types": "./dist/index.d.ts",
+  "types": "./dist/ava8-score-editor.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/ava8-score-editor.d.ts",
       "import": "./dist/ava8-score-editor.js",
       "default": "./dist/ava8-score-editor.js"
     },
-    "./styles.css": "./dist/style.css"
+    "./styles.css": "./dist/ava8-score-editor.css"
   },
   "files": [
     "dist/ava8-score-editor.js",
-    "dist/style.css",
+    "dist/ava8-score-editor.js.map",
+    "dist/ava8-score-editor.css",
+    "dist/ava8-score-editor.css.map",
     "dist/*.d.ts",
     "README.md",
     "LICENSE"

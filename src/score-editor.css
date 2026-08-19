@@ -1,6 +1,10 @@
 .ava8-score-editor {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* The preview pane gets more of the width than the code pane by default:
+     abcjs's note-drag hit testing is pixel-distance based (see
+     dragToEditPitch), so a wider rendered score directly means more
+     forgiving, smoother dragging. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 1rem;
   min-height: 20rem;
 }
@@ -19,7 +23,7 @@
 }
 
 .ava8-score-editor__score {
-  min-width: 0;
+  min-width: 24rem;
   overflow: auto;
   padding: 1rem;
   flex: 1;

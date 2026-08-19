@@ -23,6 +23,7 @@ import "@miadi/ava8-score-editor/styles.css";
 | `syncUrl`             | `boolean`                             | `false`   | Mirrors the document into the `?s=` URL query param (base64).             |
 | `theme`               | `"light" \| "dark"`                   | `"light"` | Built-in stylesheet variant; no consumer CSS overrides required for dark UIs. |
 | `showAudioControls`   | `boolean`                              | `false`   | Renders abcjs's transport widget (play/pause/tempo/cursor) under the score. |
+| `dragToEditPitch`     | `boolean`                              | `true`    | Click a note in the rendered score and drag up/down to change its pitch; rewrites the ABC text automatically. Chords are not yet supported and are ignored. |
 | `onRenderError`       | `(message: string) => void`           | —         | Called instead of throwing when the current ABC notation fails to render. |
 | `renderOptions`       | `Partial<abcjs.AbcVisualParams>`      | —         | Extra options merged into every `abcjs.renderAbc()` call (e.g. `scale`).  |
 

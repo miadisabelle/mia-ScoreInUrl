@@ -16,6 +16,13 @@ export interface ScoreEditorProps {
   theme?: "light" | "dark";
   /** Show abcjs's built-in play/pause/tempo transport controls under the score. */
   showAudioControls?: boolean;
+  /**
+   * Let the user click a note in the rendered score and drag it up/down to
+   * change its pitch, rewriting the underlying ABC text automatically.
+   * Defaults to true. Chords (multi-pitch notes) are not yet supported and
+   * are ignored by the drag handler.
+   */
+  dragToEditPitch?: boolean;
   /** Called when abcjs fails to parse/render the current notation. */
   onRenderError?: (message: string) => void;
   /** Extra options merged into every abcjs.renderAbc() call (scale, staffwidth, etc). */
@@ -46,6 +53,27 @@ function writeUrlScore(value: string) {
   window.history.replaceState(null, "", url);
 }
 
+// abcjs represents pitch as a diatonic step integer where 0 is middle C,
+// each unit is one staff line/space (7 per octave), positive is up. This is
+// also the unit abcjs uses for ClickListenerDrag.step when a note is
+// dragged, so `newPitch = abcElem.pitches[0].pitch + drag.step` gives the
+// dragged-to pitch directly, with no transposition math needed.
+const NOTE_LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
+
+/** Converts an abcjs diatonic pitch integer into a bare ABC note letter + octave marks (no accidental). */
+function pitchToNoteText(pitch: number): string {
+  const letter = NOTE_LETTERS[((pitch % 7) + 7) % 7];
+  const octaveGroup = Math.floor(pitch / 7);
+  if (octaveGroup === 0) return letter;
+  if (octaveGroup > 0) return letter.toLowerCase() + "'".repeat(octaveGroup - 1);
+  return letter + ",".repeat(-octaveGroup);
+}
+
+// Matches the leading [accidental]letter[octave marks] portion of a note
+// token, e.g. "^c'2" -> "^c'". Everything after (duration, ties, etc.) is
+// left untouched.
+const NOTE_TOKEN_RE = /^([_^=]{1,2})?([A-Ga-g])([,']*)/;
+
 export function ScoreEditor({
   value,
   initialValue,
@@ -54,6 +82,7 @@ export function ScoreEditor({
   className,
   theme = "light",
   showAudioControls = false,
+  dragToEditPitch = true,
   onRenderError,
   renderOptions,
 }: ScoreEditorProps) {
@@ -75,14 +104,63 @@ export function ScoreEditor({
   onRenderErrorRef.current = onRenderError;
   const renderOptionsRef = useRef(renderOptions);
   renderOptionsRef.current = renderOptions;
+  const dragToEditPitchRef = useRef(dragToEditPitch);
+  dragToEditPitchRef.current = dragToEditPitch;
   const [audioReady, setAudioReady] = useState(false);
+
+  // Handles the end of a click-and-drag gesture on a rendered note: reads
+  // the new diatonic pitch abcjs computed from the drag distance, rewrites
+  // just that note's letter/octave in the CodeMirror document, and lets the
+  // normal update listener (below) propagate the change (onChange, syncUrl,
+  // re-render). Chords (multi-pitch notes) are skipped for now.
+  function handleNoteDrag(
+    abcElem: abcjs.AbcElem,
+    _tuneNumber: number,
+    _classes: string,
+    _analysis: abcjs.ClickListenerAnalysis,
+    drag: abcjs.ClickListenerDrag,
+  ) {
+    if (!dragToEditPitchRef.current) return;
+    if (!drag || drag.step === 0) return;
+    if (abcElem.el_type !== "note" || abcElem.rest) return;
+    if (!abcElem.pitches || abcElem.pitches.length !== 1) return;
+
+    const editor = editorViewRef.current;
+    if (!editor) return;
+
+    const currentPitch = abcElem.pitches[0].pitch as number;
+    // drag.step is (mouseY - startY) / STEP; since SVG y grows downward,
+    // dragging the note up (mouse y decreases) yields a negative step, but
+    // pitch should increase, so we subtract rather than add.
+    const newPitch = currentPitch - drag.step;
+
+    const from = abcElem.startChar;
+    const to = abcElem.endChar;
+    const original = editor.state.doc.sliceString(from, to);
+    const match = original.match(NOTE_TOKEN_RE);
+    if (!match) return;
+
+    const replacement = pitchToNoteText(newPitch) + original.slice(match[0].length);
+    editor.dispatch({ changes: { from, to, insert: replacement } });
+  }
 
   function renderScore(content: string): abcjs.TuneObject | undefined {
     if (!scoreParent.current) return undefined;
     try {
       scoreParent.current.replaceChildren();
       const tune = abcjs.renderAbc(scoreParent.current, content, {
-        responsive: "resize",
+        // "responsive: resize" stretches/squeezes the SVG to fit its
+        // container, which breaks the 1:1 pixel-to-viewBox mapping abcjs's
+        // own note-dragging math assumes (spacing.STEP is a fixed ~3.875
+        // viewBox-unit constant) — in a squeezed container that can shrink
+        // to a couple of real pixels per semitone step, making dragging feel
+        // broken. Render at native fixed size (scrollable via CSS overflow)
+        // instead whenever dragging is enabled, so a step always corresponds
+        // to a comfortable, consistent number of real screen pixels.
+        ...(dragToEditPitchRef.current ? {} : { responsive: "resize" }),
+        ...(dragToEditPitchRef.current
+          ? { dragging: true, clickListener: handleNoteDrag }
+          : {}),
         ...renderOptionsRef.current,
       })[0];
       if (synthControlRef.current && tune) {
