@@ -1,5 +1,16 @@
 # Score In URL
 
+This repository also publishes the reusable React package
+`@miadi/ava8-score-editor` for embedding the ABC editor and score preview in
+Ava8-compatible applications.
+
+```tsx
+import { ScoreEditor } from "@miadi/ava8-score-editor";
+import "@miadi/ava8-score-editor/styles.css";
+
+<ScoreEditor syncUrl onChange={(abc) => console.log(abc)} />;
+```
+
 ![Screenshot](docs/Screenshot.webp)
 
 **Score In URL** lets you write your sheet music in [ABC Notation](https://abcnotation.com/), and share it through a URL, where all content of the score is encoded (base64) as a query parameter. It's heavily inspired by the great project: [Hashify](https://hashify.me/), which does a similar thing with Markdown documents.

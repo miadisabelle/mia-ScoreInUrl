@@ -1,11 +1,11 @@
 {
-  "name": "score_in_url",
-  "private": true,
+  "name": "@miadi/ava8-score-editor",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --mode library && tsc -p tsconfig.package.json",
+    "build:app": "vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -15,6 +15,9 @@
     "eslint": "^8.20.0",
     "postcss": "^8.4.14",
     "prettier": "^2.7.1",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^2.2.0",
     "tailwindcss": "^3.1.6",
     "typescript": "^4.7.4",
     "vite": "^3.0.0"
@@ -22,7 +25,31 @@
   "dependencies": {
     "@codemirror/language": "^6.2.1",
     "@codemirror/lint": "^6.0.0",
+    "@codemirror/state": "6.1.0",
     "abcjs": "^6.0.4",
-    "codemirror": "^6.0.1"
+    "codemirror": "^6.0.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/ava8-score-editor.js"
+    },
+    "./styles.css": "./dist/style.css"
+  },
+  "files": [
+    "dist/ava8-score-editor.js",
+    "dist/style.css",
+    "dist/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
