@@ -1,6 +1,6 @@
 {
   "name": "@miadi/ava8-score-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -35,10 +35,14 @@
     "react": ">=18",
     "react-dom": ">=18"
   },
+  "main": "./dist/ava8-score-editor.js",
+  "module": "./dist/ava8-score-editor.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/ava8-score-editor.js"
+      "import": "./dist/ava8-score-editor.js",
+      "default": "./dist/ava8-score-editor.js"
     },
     "./styles.css": "./dist/style.css"
   },

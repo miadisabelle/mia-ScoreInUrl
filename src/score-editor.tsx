@@ -46,16 +46,24 @@ export function ScoreEditor({
 }: ScoreEditorProps) {
   const editorParent = useRef<HTMLDivElement>(null);
   const scoreParent = useRef<HTMLDivElement>(null);
-  const editorValue = useRef(value ?? initialValue ?? readUrlScore() ?? DEFAULT_SCORE);
+  const editorViewRef = useRef<EditorView | null>(null);
+  // Tracks the last value this component itself emitted via onChange, so that
+  // external updates to the `value` prop (e.g. loading a saved melody) can be
+  // told apart from the component's own edits and pushed into the CodeMirror
+  // document without clobbering the user's cursor while they type.
+  const lastEmittedValue = useRef<string | undefined>(undefined);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
   useEffect(() => {
     if (!editorParent.current) return;
 
+    const doc = value ?? initialValue ?? readUrlScore() ?? DEFAULT_SCORE;
+    lastEmittedValue.current = doc;
+
     const editor = new EditorView({
       state: EditorState.create({
-        doc: editorValue.current,
+        doc,
         extensions: [
           basicSetup,
           AbcLanguageSupport,
@@ -63,7 +71,7 @@ export function ScoreEditor({
           EditorView.updateListener.of((update) => {
             if (!update.docChanged) return;
             const nextValue = update.state.doc.toString();
-            editorValue.current = nextValue;
+            lastEmittedValue.current = nextValue;
             onChangeRef.current?.(nextValue);
             if (syncUrl) writeUrlScore(nextValue);
             if (scoreParent.current) {
@@ -72,16 +80,42 @@ export function ScoreEditor({
             }
           }),
         ],
-        }),
+      }),
       parent: editorParent.current,
     });
+    editorViewRef.current = editor;
 
     if (scoreParent.current) {
-      abcjs.renderAbc(scoreParent.current, editorValue.current, { responsive: "resize" });
+      abcjs.renderAbc(scoreParent.current, doc, { responsive: "resize" });
     }
 
-    return () => editor.destroy();
+    return () => {
+      editor.destroy();
+      editorViewRef.current = null;
+    };
   }, [syncUrl]);
+
+  // Sync externally-driven `value` changes (controlled usage) into the
+  // CodeMirror document, without disturbing edits that originated from
+  // this component's own onChange.
+  useEffect(() => {
+    const editor = editorViewRef.current;
+    if (!editor || value === undefined) return;
+    if (value === lastEmittedValue.current) return;
+
+    const currentDoc = editor.state.doc.toString();
+    if (value === currentDoc) return;
+
+    editor.dispatch({
+      changes: { from: 0, to: currentDoc.length, insert: value },
+    });
+    lastEmittedValue.current = value;
+
+    if (scoreParent.current) {
+      scoreParent.current.replaceChildren();
+      abcjs.renderAbc(scoreParent.current, value, { responsive: "resize" });
+    }
+  }, [value]);
 
   return (
     <div className={`ava8-score-editor ${className ?? ""}`}>
