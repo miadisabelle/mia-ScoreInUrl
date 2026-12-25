@@ -1,5 +1,5 @@
 {
-  "name": "@miadi/ava8-score-editor",
+  "name": "@miadi/orpheus-score-editor",
   "version": "1.2.0",
   "type": "module",
   "scripts": {
@@ -36,22 +36,22 @@
     "react": ">=18",
     "react-dom": ">=18"
   },
-  "main": "./dist/ava8-score-editor.js",
-  "module": "./dist/ava8-score-editor.js",
-  "types": "./dist/ava8-score-editor.d.ts",
+  "main": "./dist/orpheus-score-editor.js",
+  "module": "./dist/orpheus-score-editor.js",
+  "types": "./dist/orpheus-score-editor.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/ava8-score-editor.d.ts",
-      "import": "./dist/ava8-score-editor.js",
-      "default": "./dist/ava8-score-editor.js"
+      "types": "./dist/orpheus-score-editor.d.ts",
+      "import": "./dist/orpheus-score-editor.js",
+      "default": "./dist/orpheus-score-editor.js"
     },
-    "./styles.css": "./dist/ava8-score-editor.css"
+    "./styles.css": "./dist/orpheus-score-editor.css"
   },
   "files": [
-    "dist/ava8-score-editor.js",
-    "dist/ava8-score-editor.js.map",
-    "dist/ava8-score-editor.css",
-    "dist/ava8-score-editor.css.map",
+    "dist/orpheus-score-editor.js",
+    "dist/orpheus-score-editor.js.map",
+    "dist/orpheus-score-editor.css",
+    "dist/orpheus-score-editor.css.map",
     "dist/*.d.ts",
     "README.md",
     "LICENSE"

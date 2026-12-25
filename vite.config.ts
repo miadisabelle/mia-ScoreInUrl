@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 
 // This config is only used for the standalone demo app (`npm run dev` /
 // `npm run build:app` / `npm run preview`). The publishable
-// `@miadi/ava8-score-editor` package is built separately by tsup (see
+// `@miadi/orpheus-score-editor` package is built separately by tsup (see
 // tsup.config.ts) so that the two builds never contend for the same
 // output directory or JSX-runtime handling.
 export default defineConfig({

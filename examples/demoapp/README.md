@@ -1,8 +1,8 @@
-# @miadi/ava8-score-editor demo app
+# @miadi/orpheus-score-editor demo app
 
 A minimal, standalone consumer app that installs the **published**
-`@miadi/ava8-score-editor` npm package and proves it works end-to-end,
-outside of any other project (including Ava8).
+`@miadi/orpheus-score-editor` npm package and proves it works end-to-end,
+outside of any other project.
 
 It includes a tiny Express server (`server.mjs`) so the editor's "Save"
 button persists the current ABC notation to a real file (`tune.abc`) on
@@ -35,6 +35,6 @@ available in dev mode too.
   (`vite build`) in a fresh project with its own `react`/`react-dom`
   (independent versions, no shared node_modules with the main repo).
 - No dev-only JSX runtime leakage (`jsxDEV`) breaking production builds.
-- Styles (`@miadi/ava8-score-editor/styles.css`) import correctly.
+- Styles (`@miadi/orpheus-score-editor/styles.css`) import correctly.
 - CodeMirror editing, ABC rendering, and abcjs audio transport controls
   all work together in a real browser.

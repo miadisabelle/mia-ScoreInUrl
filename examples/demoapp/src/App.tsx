@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ScoreEditor } from "@miadi/ava8-score-editor";
-import "@miadi/ava8-score-editor/styles.css";
+import { ScoreEditor } from "@miadi/orpheus-score-editor";
+import "@miadi/orpheus-score-editor/styles.css";
 
 const initialTune = `X:1
 T:Demo Tune
@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <main style={{ padding: 24, fontFamily: "sans-serif" }}>
-      <h1>@miadi/ava8-score-editor demo</h1>
+      <h1>@miadi/orpheus-score-editor demo</h1>
       <p>
         Minimal standalone app proving the published package works outside
         of any host project, in both dev and production builds.

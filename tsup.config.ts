@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: { "ava8-score-editor": "src/index.ts" },
+  entry: { "orpheus-score-editor": "src/index.ts" },
   format: ["esm"],
   dts: true,
   clean: true,

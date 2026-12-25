@@ -1,5 +1,5 @@
 {
-  "name": "ava8-score-editor-demoapp",
+  "name": "orpheus-score-editor-demoapp",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +10,7 @@
     "start": "npm run build && node server.mjs"
   },
   "dependencies": {
-    "@miadi/ava8-score-editor": "^1.2.0",
+    "@miadi/orpheus-score-editor": "^1.2.0",
     "express": "^5.2.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -1,14 +1,17 @@
 # Score In URL
 
 This repository also publishes the reusable React package
-`@miadi/ava8-score-editor` for embedding the ABC editor and score preview in
-Ava8-compatible applications. It's just React + abcjs under the hood, so it
-also works standalone, outside of Ava8, in any React (18+) app, Vite,
-Next.js, or otherwise.
+`@miadi/orpheus-score-editor` for embedding the ABC editor and score preview in
+any React (18+) app, Vite, Next.js, or otherwise. It's just React + abcjs
+under the hood.
+
+> This package was `@miadi/ava8-score-editor` until 1.2.0. It is the same code
+> under a new name: change the name in your imports. Its CSS classes
+> (`.ava8-score-editor…`) and `data-ava8-theme` are unchanged.
 
 ```tsx
-import { ScoreEditor } from "@miadi/ava8-score-editor";
-import "@miadi/ava8-score-editor/styles.css";
+import { ScoreEditor } from "@miadi/orpheus-score-editor";
+import "@miadi/orpheus-score-editor/styles.css";
 
 <ScoreEditor syncUrl onChange={(abc) => console.log(abc)} />;
 ```
